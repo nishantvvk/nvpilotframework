@@ -1,0 +1,81 @@
+2025-06-08 16:56:30 INFO  AddEmployeePage - Checking which OS automation is run?!
+2025-06-08 16:56:30 INFO  AddEmployeePage - OS used is macOS
+2025-06-08 16:56:30 INFO  AddEmployeePage - Driver path is file:/Users/nishant.vivek/Documents/Docs/pSourceTest/target/classes/drivers/macOS/chromedriver
+2025-06-08 16:56:30 INFO  AddEmployeePage - Chromedriver file is /Users/nishant.vivek/Documents/Docs/pSourceTest/target/classes/drivers/macOS/chromedriver
+2025-06-08 16:56:30 INFO  AddEmployeePage - Chromedriver set executable permission on chromedriver
+2025-06-08 16:56:32 INFO  AddEmployeePage - Driver was initialized
+2025-06-08 16:56:32 INFO  AddEmployeePage - Login page was initialized with base URL https://partner-dev-benefits.plansource.com
+2025-06-08 16:56:35 INFO  PSourceRegressionUITest - Starting PlanSource Regression UI test
+2025-06-08 16:56:35 DEBUG PSourceRegressionUITest - Assert that Login Page is loaded successfully?!
+2025-06-08 16:56:35 INFO  PSourceRegressionUITest - ✅ PASS: Login Page not loaded successfully!
+2025-06-08 16:56:35 INFO  PSourceRegressionUITest - Putting username and password in the textboxes.
+2025-06-08 16:56:35 INFO  PSourceRegressionUITest - Check if login is successful!
+2025-06-08 16:56:37 DEBUG PSourceRegressionUITest - Assert if login is successful & Employee dashboard page is loaded
+2025-06-08 16:56:37 INFO  PSourceRegressionUITest - ✅ PASS: Login was not successful. The Employee dashboard page did not Load!!
+2025-06-08 16:56:37 DEBUG PSourceRegressionUITest - Assert if dashboard page is loaded & title matches
+2025-06-08 16:56:37 INFO  PSourceRegressionUITest - ✅ PASS: Dashboard page not loaded!
+2025-06-08 16:56:37 DEBUG PSourceRegressionUITest - Assert if dashboard page is loaded & validate text on the page
+2025-06-08 16:56:37 INFO  PSourceRegressionUITest - ✅ PASS: Employee dashboard is not loaded successfully
+2025-06-08 16:56:37 INFO  PSourceRegressionUITest - Clicking on the add new employee link
+2025-06-08 16:56:37 INFO  AddEmployeePage - Clicking on Add New Employee Link
+2025-06-08 16:56:38 DEBUG PSourceRegressionUITest - Assert if add new employee page text is right!
+2025-06-08 16:56:38 INFO  PSourceRegressionUITest - ✅ PASS: Add Employee details form header does not match
+2025-06-08 16:56:38 INFO  PSourceRegressionUITest - Adding password text
+2025-06-08 16:56:38 INFO  AddEmployeePage - Entering Employee Password
+2025-06-08 16:56:38 INFO  PSourceRegressionUITest - Adding first name text
+2025-06-08 16:56:38 INFO  AddEmployeePage - Entering Employee First Name
+2025-06-08 16:56:38 INFO  PSourceRegressionUITest - Adding last name text
+2025-06-08 16:56:38 INFO  AddEmployeePage - Entering Employee Last Name
+2025-06-08 16:56:38 INFO  PSourceRegressionUITest - Adding ssn text
+2025-06-08 16:56:38 INFO  AddEmployeePage - Entering Employee SSN 807813363 
+2025-06-08 16:56:38 INFO  PSourceRegressionUITest - Adding Address 1
+2025-06-08 16:56:38 INFO  AddEmployeePage - Entering Employee address1 New BLR 
+2025-06-08 16:56:38 INFO  PSourceRegressionUITest - Adding city details
+2025-06-08 16:56:38 INFO  AddEmployeePage - Entering Employee city Atlantic City 
+2025-06-08 16:56:39 INFO  PSourceRegressionUITest - Adding state details
+2025-06-08 16:56:39 INFO  AddEmployeePage - Entering Employee state New Jersey 
+2025-06-08 16:56:39 INFO  PSourceRegressionUITest - Adding zipcode details
+2025-06-08 16:56:39 INFO  AddEmployeePage - Entering zipcode 08401 
+2025-06-08 16:56:39 INFO  PSourceRegressionUITest - Adding country details
+2025-06-08 16:56:39 INFO  AddEmployeePage - Entering Employee country United States 
+2025-06-08 16:56:39 INFO  PSourceRegressionUITest - Adding cellphone details
+2025-06-08 16:56:39 INFO  AddEmployeePage - Entering Employee cellphone 5275791528 
+2025-06-08 16:56:39 INFO  PSourceRegressionUITest - Adding birthdate
+2025-06-08 16:56:39 INFO  AddEmployeePage - Entering Employee birthdate 19-07-1995 
+2025-06-08 16:56:39 INFO  PSourceRegressionUITest - Adding gender details
+2025-06-08 16:56:39 INFO  AddEmployeePage - selecting Employee gender M 
+2025-06-08 16:56:39 INFO  PSourceRegressionUITest - Adding marital status
+2025-06-08 16:56:39 INFO  AddEmployeePage - selecting Employee maritalStatus M 
+2025-06-08 16:56:39 INFO  PSourceRegressionUITest - Adding hire date
+2025-06-08 16:56:39 INFO  AddEmployeePage - Entering Employee hire date 06062025 
+2025-06-08 16:56:39 INFO  PSourceRegressionUITest - Adding eligible start date
+2025-06-08 16:56:39 INFO  AddEmployeePage - Entering Employee benefit start date 06062025 
+2025-06-08 16:56:39 INFO  PSourceRegressionUITest - Select employment type
+2025-06-08 16:56:39 INFO  AddEmployeePage - selecting employmentType F 
+2025-06-08 16:56:39 INFO  PSourceRegressionUITest - Select location type
+2025-06-08 16:56:39 INFO  AddEmployeePage - selecting location SCA 
+2025-06-08 16:56:39 INFO  PSourceRegressionUITest - Adding current salary
+2025-06-08 16:56:39 INFO  AddEmployeePage - Entering Employee currentSalary 150000 
+2025-06-08 16:56:39 INFO  PSourceRegressionUITest - Adding benefit salary
+2025-06-08 16:56:39 INFO  AddEmployeePage - Entering Employee benefitSalary 30000 
+2025-06-08 16:56:39 INFO  PSourceRegressionUITest - Click on Save Employee button
+2025-06-08 16:56:39 INFO  AddEmployeePage - Saving Employee details
+2025-06-08 16:56:42 DEBUG PSourceRegressionUITest - Check if enrollment page is loaded
+2025-06-08 16:56:42 INFO  PSourceRegressionUITest - ✅ PASS: Enrollment page not loaded!
+2025-06-08 16:56:42 DEBUG PSourceRegressionUITest - Check if enrollment page components are loaded
+2025-06-08 16:56:42 INFO  PSourceRegressionUITest - ✅ PASS: Hire family enrollment link not present!
+2025-06-08 16:56:42 INFO  PSourceRegressionUITest - Click on new hire enrollment
+2025-06-08 16:56:42 INFO  EnrollmentPage - Clicking new Hire enrollment details
+2025-06-08 16:56:46 DEBUG PSourceRegressionUITest - Check if get started button is visible
+2025-06-08 16:56:47 INFO  PSourceRegressionUITest - ✅ PASS: Started button is not visible!
+2025-06-08 16:56:47 INFO  PSourceRegressionUITest - Click on get started button
+2025-06-08 16:56:55 INFO  EnrollmentPage - Clicking new get started button
+2025-06-08 16:56:55 DEBUG PSourceRegressionUITest - Check if review family button is visible
+2025-06-08 16:56:56 INFO  PSourceRegressionUITest - ✅ PASS: Review family button not visible
+2025-06-08 16:56:56 INFO  PSourceRegressionUITest - Click on review family button
+2025-06-08 16:56:56 INFO  AddDependentPage - Clicking on next review family button
+2025-06-08 16:56:57 DEBUG PSourceRegressionUITest - Check if add family member link is visible
+2025-06-08 16:56:58 INFO  PSourceRegressionUITest - ✅ PASS: Add family member link is not visible
+2025-06-08 16:56:58 INFO  PSourceRegressionUITest - Click on add family member link
+2025-06-08 16:56:58 INFO  AddDependentPage - Clicking on add family member link
+2025-06-08 16:56:59 DEBUG PSourceRegressionUITest - Check if add family dependent info page is loaded

@@ -1,0 +1,12 @@
+2025-06-08 16:28:51 INFO  AddEmployeePage - Checking which OS automation is run?!
+2025-06-08 16:28:51 INFO  AddEmployeePage - OS used is macOS
+2025-06-08 16:28:51 INFO  AddEmployeePage - Driver path is file:/Users/nishant.vivek/Documents/Docs/pSourceTest/target/classes/drivers/macOS/chromedriver
+2025-06-08 16:28:51 INFO  AddEmployeePage - Chromedriver file is /Users/nishant.vivek/Documents/Docs/pSourceTest/target/classes/drivers/macOS/chromedriver
+2025-06-08 16:28:51 INFO  AddEmployeePage - Chromedriver set executable permission on chromedriver
+2025-06-08 16:28:53 INFO  AddEmployeePage - Driver was initialized
+2025-06-08 16:28:53 INFO  AddEmployeePage - Login page was initialized with base URL https://partner-dev-benefits.plansource.com
+2025-06-08 16:28:55 INFO  PSourceRegressionUITest - Starting PlanSource Regression UI test
+2025-06-08 16:28:55 DEBUG PSourceRegressionUITest - Assert that Login Page is loaded successfully?!
+2025-06-08 16:28:55 INFO  PSourceRegressionUITest - Putting username and password in the textboxes.
+2025-06-08 16:28:59 INFO  PSourceRegressionUITest - Check if login is successful!
+2025-06-08 16:28:59 DEBUG PSourceRegressionUITest - Assert if login is successful & Employee dashboard page is loaded

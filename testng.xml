@@ -1,0 +1,19 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+
+<suite name="PSource Smoke" verbose="1" parallel="false">
+    <parameter name="browser" value="chrome"/>
+    <test name="PSource Smoke UI Test">
+        <classes>
+            <class name="org.psource.tests.PSourceRegressionUITest"/>
+        </classes>
+    </test>
+    <test name="PSource Smoke API Test">
+        <classes>
+            <class name="org.psource.tests.PSourceRegressionAPITest"/>
+        </classes>
+    </test>
+    <listeners>
+        <listener class-name="org.psource.listener.TestLoggerListener"/>
+        <listener class-name="org.psource.listener.ExTestListener"/>
+    </listeners>
+</suite>
