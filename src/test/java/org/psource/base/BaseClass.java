@@ -54,6 +54,9 @@ public class BaseClass {
             String driverDirectory;
             String driverName;
 
+            String downloadPath = System.getProperty("user.dir") + "/output/downloads";
+            new File(downloadPath).mkdirs();
+
             if (browser.equalsIgnoreCase("chrome")) {
                 if (os.contains("win")) {
                     driverDirectory = "windows";
@@ -93,6 +96,9 @@ public class BaseClass {
                 prefs.put("credentials_enable_service", false);
                 prefs.put("profile.password_manager_enabled", false);
                 prefs.put("autofill.profile_enabled", false);
+                prefs.put("download.default_directory", downloadPath);
+                prefs.put("download.prompt_for_download", false);
+                prefs.put("safebrowsing.enabled", true);
                 options.setExperimentalOption("prefs", prefs);
 
                 driver = new ChromeDriver(options);
@@ -123,10 +129,15 @@ public class BaseClass {
                 System.setProperty("webdriver.gecko.driver", driverFile.getAbsolutePath());
 
                 FirefoxOptions options = new FirefoxOptions();
-                options.addPreference("dom.webnotifications.enabled", false);  // disable notifications
+                options.addPreference("dom.webnotifications.enabled", false);
                 options.addPreference("browser.download.folderList", 2);
                 options.addPreference("browser.download.dir", System.getProperty("java.io.tmpdir"));
-                options.addPreference("browser.helperApps.neverAsk.saveToDisk", "application/pdf"); // example MIME types
+                options.addPreference("browser.helperApps.neverAsk.saveToDisk", "application/pdf");
+                options.addPreference("browser.download.folderList", 2);
+                options.addPreference("browser.download.dir", downloadPath);
+                options.addPreference("browser.helperApps.neverAsk.saveToDisk",
+                        "application/pdf,application/octet-stream,text/csv,image/png");
+
 
                 driver = new FirefoxDriver(options);
 
@@ -167,9 +178,8 @@ public class BaseClass {
 
         logger.info("\n==========================");
         logger.info("✅ Test Execution Complete");
-        logger.info("📄 HTML Report: " + reportUrl);
         logger.info("==========================");
-        logger.info("🔗 HTML Extent Report: file:///" + reportPath.replace("\\", "/"));
+        logger.info("🔗 Report: file:///" + reportPath.replace("\\", "/"));
     }
 
 }

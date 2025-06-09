@@ -33,6 +33,12 @@ public class SelectPlanPage {
     private final By voluntaryPlanAmountDropdown     = By.id("volumeSelect");
     private final By voluntaryPlanConfirmationPopup  = By.id("plan_popup");
     private final By voluntaryPlanPopupConfirmButton = By.xpath(".//*[@id = 'plan_popup']//button[@type='submit']");
+    private final By toggleNavigationButton          = By.id("toggleNavMenu");
+    private final By adminToggleButton               = By.xpath(".//*[@data-submenu-key = 'admin' and @role='button']");
+    private final By adminProceedToCheckoutButton    = By.xpath(".//*[@data-submenu-key = 'admin' and @role='button']/following-sibling::ul//span[contains(text(),'Proceed to Checkout')]");
+    private final By checkoutBenefitButton           = By.xpath("//*[@id=\"app\"]//button[@type = 'submit']/span[contains(text(),'Checkout')]");
+    private final By checkedOutConfirmationMessage   = By.xpath(".//*[@id='abovePageContent']/div[@class = 'feature-message']//p[@class = 'p-y-xs']");
+    private final By downloadBenefitReportButton     = By.xpath(".//*[contains(@class,'fa-download')]/parent::button");
 
     public SelectPlanPage(WebDriver driver) {
         this.driver = driver;
@@ -62,7 +68,6 @@ public class SelectPlanPage {
         logger.info("Clicking on add voluntary employee shop for benefits button");
         WaitUtils.waitUntilClickable(driver, voluntaryEmployeeShopPlanButton, BaseConstant.EXTENDED_WAIT_TIMEOUT, BaseConstant.EXTENDED_POLLING);
         testBaseHelper.scrollToElement(voluntaryEmployeeShopPlanButton);
-        WaitUtils.hardWait(driver, BaseConstant.MINOR_WAIT_TIMEOUT);
         try {
             driver.findElement(voluntaryEmployeeShopPlanButton).click();
         } catch (ElementClickInterceptedException e) {
@@ -148,6 +153,57 @@ public class SelectPlanPage {
         boolean waitResult = WaitUtils.waitUntilClickable(driver, voluntaryPlanPopupConfirmButton, BaseConstant.EXTENDED_WAIT_TIMEOUT, BaseConstant.EXTENDED_POLLING);
         if(waitResult)
             driver.findElement(voluntaryPlanPopupConfirmButton).click();
+        WaitUtils.waitForPageToLoad(driver);
+    }
+
+    public void clickToggleNavigationButton()
+    {
+        logger.info("Click toggle navigation button");
+        boolean waitResult = WaitUtils.waitUntilClickable(driver, toggleNavigationButton, BaseConstant.EXTENDED_WAIT_TIMEOUT, BaseConstant.EXTENDED_POLLING);
+        if(waitResult)
+            driver.findElement(toggleNavigationButton).click();
+        WaitUtils.waitForPageToLoad(driver);
+    }
+
+    public void clickAdminToggleButton()
+    {
+        logger.info("Click admin toggle button");
+        boolean waitResult = WaitUtils.waitUntilClickable(driver, adminToggleButton, BaseConstant.EXTENDED_WAIT_TIMEOUT, BaseConstant.EXTENDED_POLLING);
+        if(waitResult)
+            driver.findElement(adminToggleButton).click();
+        WaitUtils.waitForPageToLoad(driver);
+    }
+
+    public void clickAdminProceedToCheckoutButton()
+    {
+        logger.info("Click proceed to checkout button");
+        boolean waitResult = WaitUtils.waitUntilClickable(driver, adminProceedToCheckoutButton, BaseConstant.EXTENDED_WAIT_TIMEOUT, BaseConstant.EXTENDED_POLLING);
+        if(waitResult)
+            driver.findElement(adminProceedToCheckoutButton).click();
+        WaitUtils.waitForPageToLoad(driver);
+    }
+
+    public void clickCheckoutBenefitButton()
+    {
+        logger.info("Click on Checkout benefits button");
+        boolean waitResult = WaitUtils.waitUntilClickable(driver, checkoutBenefitButton, BaseConstant.EXTENDED_WAIT_TIMEOUT, BaseConstant.EXTENDED_POLLING);
+        if(waitResult)
+            driver.findElement(checkoutBenefitButton).click();
+        WaitUtils.waitForPageToLoad(driver);
+    }
+
+    public String getCheckedOutConfirmationMessageText()
+    {
+        logger.info("Getting text from final confirmation message after checkout");
+        return driver.findElement(checkedOutConfirmationMessage).getText();
+    }
+
+    public void clickDownloadBenefitReportButton()
+    {
+        logger.info("Click on download benefit pdf");
+        boolean waitResult = WaitUtils.waitUntilClickable(driver, downloadBenefitReportButton, BaseConstant.EXTENDED_WAIT_TIMEOUT, BaseConstant.EXTENDED_POLLING);
+        if(waitResult)
+            driver.findElement(downloadBenefitReportButton).click();
         WaitUtils.waitForPageToLoad(driver);
     }
 }

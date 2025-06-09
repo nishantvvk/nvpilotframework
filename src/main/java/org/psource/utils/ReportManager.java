@@ -2,6 +2,7 @@ package org.psource.utils;
 
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.reporter.ExtentSparkReporter;
+import com.aventstack.extentreports.reporter.configuration.Theme;
 import lombok.Getter;
 
 import java.io.File;
@@ -25,6 +26,10 @@ public class ReportManager {
             ExtentSparkReporter htmlReporter = new ExtentSparkReporter(reportPath);
             htmlReporter.config().setDocumentTitle("PlanSource Automation Report");
             htmlReporter.config().setReportName("PlanSource UI Test Results");
+            htmlReporter.config().setReportName("PlanSource Test Report");
+            htmlReporter.config().setDocumentTitle("Automation Report");
+            htmlReporter.config().setTheme(Theme.STANDARD);
+            htmlReporter.config().setTimelineEnabled(true);
 
             extent = new ExtentReports();
             extent.attachReporter(htmlReporter);
