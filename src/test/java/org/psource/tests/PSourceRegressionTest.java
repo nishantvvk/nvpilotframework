@@ -1,18 +1,31 @@
 package org.psource.tests;
 
+import com.fasterxml.jackson.databind.ser.Serializers;
+import io.restassured.response.Response;
 import org.apache.logging.log4j.Logger;
+import org.openqa.selenium.Cookie;
+import org.openqa.selenium.support.ui.Wait;
+import org.psource.api.helper.ApiTestHelper;
+import org.psource.api.pojos.EnrollmentRequest;
 import org.psource.base.BaseClass;
 import org.psource.constants.BaseConstant;
-import org.psource.testhelper.AssertLogger;
+import org.psource.loghelper.AssertLogger;
+import org.psource.loghelper.TestHelper;
 import org.psource.utils.LoggerClass;
 import org.psource.utils.WaitUtils;
+import org.testng.Assert;
 import org.testng.annotations.*;
 
-@Parameters({"browser"})
-public class PSourceRegressionUITest extends BaseClass {
+import java.util.Collections;
 
-    private static final Logger logger = LoggerClass.getLogger(PSourceRegressionUITest.class);
+@Parameters({"browser"})
+public class PSourceRegressionTest extends BaseClass {
+
+    private static final Logger logger = LoggerClass.getLogger(PSourceRegressionTest.class);
+    TestHelper testHelper = new TestHelper();
     long ssnForEmployee;
+    Cookie sessionCookie;
+    String coverageID = "";
 
     @BeforeClass
     public void setUpTest(@Optional("chrome") String browser) {
@@ -165,11 +178,62 @@ public class PSourceRegressionUITest extends BaseClass {
         selectPlanPage.clickVoluntaryPlanPopupConfirmButton();
         logger.info("Navigate to add benefit page");
         testBaseHelper.refreshPage();
+        WaitUtils.hardWait(driver, BaseConstant.MINOR_WAIT_TIMEOUT);
         selectPlanPage.clickToBenefitsPageButton();
     }
 
-    @AfterClass
+    @Test(dependsOnMethods = "addEmployeeBenefitsTest", alwaysRun = true)
+    public void addDentalBenefitAPITest() {
+        sessionCookie = driver.manage().getCookieNamed("_session_id");
+        EnrollmentRequest.Election election = new EnrollmentRequest.Election(457L, Collections.emptyList(), 319900164);
+        EnrollmentRequest request = new EnrollmentRequest(
+                election,
+                "initial",
+                false,
+                true,
+                false,
+                121137668L
+        );
+        String sessionId = testHelper.getSessionIDFromCookie(sessionCookie);
+        Response response = ApiTestHelper.sendPutRequest(sessionId, request);
+        logger.info("Response: {}", response.asPrettyString());
+        logger.debug("Response code should be 200. Response code received : {} ", response.getStatusCode());
+        AssertLogger.assertEquals(logger, response.statusCode(), 200, "Expected HTTP 200");
+        String status = response.jsonPath().getString("status");
+        AssertLogger.assertEquals(logger, status, "success", "Expected 'success' status not found!");
+        coverageID  = response.jsonPath().getString("data.coverage_id");
+    }
+
+    @Test(dependsOnMethods = "addDentalBenefitAPITest")
+    public void confirmEmployeeBenefitAndDownloadPDFTest() {
+        logger.info("Click on toggle navigation button");
+        selectPlanPage.clickToggleNavigationButton();
+        logger.debug("Validate that the toggle opens up and Admin option appears");
+        AssertLogger.assertTrue(logger, WaitUtils.isElementVisible(driver, selectPlanPage.getAdminToggleButton(), BaseConstant.EXTENDED_WAIT_TIMEOUT), "Admin toggle does not appear!");
+        logger.info("Click on admin toggle button");
+        selectPlanPage.clickAdminToggleButton();
+        logger.debug("Validate that the toggle opens up and Admin sub-menu options appears");
+        AssertLogger.assertTrue(logger, WaitUtils.isElementVisible(driver, selectPlanPage.getAdminProceedToCheckoutButton(), BaseConstant.EXTENDED_WAIT_TIMEOUT), "Admin toggle sub-menu does not appear!");
+        logger.info("Click on proceed checkout button");
+        selectPlanPage.clickAdminProceedToCheckoutButton();
+        logger.debug("Validate that checkout benefit button appears");
+        AssertLogger.assertTrue(logger, WaitUtils.isElementVisible(driver, selectPlanPage.getCheckoutBenefitButton(), BaseConstant.EXTENDED_WAIT_TIMEOUT), "Checkout benefit does not appear!");
+        logger.info("Click on checkout");
+        selectPlanPage.clickCheckoutBenefitButton();
+        logger.debug("Validate that checkout is successful");
+        AssertLogger.assertTrue(logger, WaitUtils.isElementVisible(driver, selectPlanPage.getCheckedOutConfirmationMessage(),BaseConstant.EXTENDED_WAIT_TIMEOUT),"Confirmation message does not appear!");
+        logger.debug("Validate that checkout text appears right");
+        AssertLogger.assertEquals(logger, selectPlanPage.getCheckedOutConfirmationMessageText(),BaseConstant.CHECKOUT_BENEFIT_CONFIRMATION_TEXT, "Confirmation message does not match");
+        logger.info("Click on download benefit report button");
+        selectPlanPage.clickDownloadBenefitReportButton();
+        WaitUtils.hardWait(driver, BaseConstant.MINOR_WAIT_TIMEOUT);
+        logger.debug("Validate that file is downloaded successfully");
+        AssertLogger.assertTrue(logger, testHelper.isFileDownloaded(BaseConstant.DOWNLOAD_DIR, "confirmation.pdf"),"File not downloaded!");
+    }
+
+    @AfterClass(alwaysRun = true)
     public void closeTest() {
         tearDown();
+        testHelper.cleanDirectory(BaseConstant.DOWNLOAD_DIR);
     }
 }

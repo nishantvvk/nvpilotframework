@@ -1,10 +1,11 @@
 package org.psource.constants;
 
 public class BaseConstant {
-    //Base URL plansource dev
+    //URL's & paths plansource dev
     public static final String BASE_URL     = "https://partner-dev-benefits.plansource.com";
-    public static final String ADD_PLAN_URL = "/v1/self_service/coverages";
-
+    public static final String ADD_PLAN_URL = "/v1/self_service/cart/coverages";
+    public static final String REFERER_URL  = "/subscriber/benefits/current/plan/319900164?orgBenefitId=121137668";
+    public static final String DOWNLOAD_DIR = System.getProperty("user.dir") + "/output/downloads";
 
     // Login Credentials for plansource dev login page
     public static final String TEST_USERNAME     = "plansource_test_admin";
@@ -19,9 +20,10 @@ public class BaseConstant {
     public static final String MY_BENEFIT_INFO_PAGE_TITLE       = "My Benefits - Testing Plansource Client Benefits";
     public static final String SELECT_MEDICAL_PLAN_PAGE_HEADING = "Select your Medical Plan";
     public static final String MEDICAL_PLAN_HSA_QUESTION_TEXT   = "When electing HSA contributions for the upcoming plan year do you intend on contributing at least";
-    public static final String VOLUNTARY_PLAN_TITLE_TEXT        = "Voluntary Employee Life: Employee Life - Omaha";
+    public static final String VOLUNTARY_PLAN_TITLE_TEXT          = "Voluntary Employee Life: Employee Life - Omaha";
+    public static final String CHECKOUT_BENEFIT_CONFIRMATION_TEXT = "Congratulations. You have completed the new hire enrollment process and confirmed your benefits.";
 
-    // Element values
+    // Employee & Dependent details
     public static final String DASHBOARD_VALIDATE_TEXT    = "Manage Employees";
     public static final String ADD_EMPLOYEE_VALIDATE_TEXT = "Add Employee";
     public static final String ADD_EMPLOYEE_PASSWORD      = "P!anS0urc3";
@@ -46,7 +48,7 @@ public class BaseConstant {
     public static final String ADD_FAMILY_MEMBER_BIRTHDATE  = "12-11-1996";
     public static final String VOLUNTARY_PLAN_AMOUNT        = "4.0";
 
-    // Timeouts
+    // Timeouts & Random values
     public static final int MINOR_WAIT_TIMEOUT    = 8;
     public static final int BASIC_WAIT_TIMEOUT    = 15;
     public static final int EXTENDED_WAIT_TIMEOUT = 25;

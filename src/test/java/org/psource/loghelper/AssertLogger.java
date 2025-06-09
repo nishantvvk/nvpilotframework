@@ -1,4 +1,4 @@
-package org.psource.testhelper;
+package org.psource.loghelper;
 
 import org.apache.logging.log4j.Logger;
 import org.testng.Assert;

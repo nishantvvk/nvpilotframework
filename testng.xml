@@ -4,12 +4,7 @@
     <parameter name="browser" value="chrome"/>
     <test name="PSource Smoke UI Test">
         <classes>
-            <class name="org.psource.tests.PSourceRegressionUITest"/>
-        </classes>
-    </test>
-    <test name="PSource Smoke API Test">
-        <classes>
-            <class name="org.psource.tests.PSourceRegressionAPITest"/>
+            <class name="org.psource.tests.PSourceRegressionTest"/>
         </classes>
     </test>
     <listeners>
