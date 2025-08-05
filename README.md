@@ -1,4 +1,4 @@
-# pspilotframe
+# nvpilotframe
 # Selenium Test Automation Framework (Java + Maven + TestNG + Log4j + Lombok)
 A modular and scalable Selenium test automation framework built using Java, Maven, TestNG, Page Object Model (POM), and integrated with Log4j for logging.
 Designed for easy cross-platform compatibility with dynamic WebDriver management and reusable page classes.
@@ -14,7 +14,6 @@ Designed for easy cross-platform compatibility with dynamic WebDriver management
 - WebDriverManager (for auto driver setup)
 
 # Features
-- Cross-platform support (Mac & Windows Chromedriver handling)
 - Page Object Model (POM) design pattern
 - Logging with Log4j2
 - Dynamic WebDriver initialization with '@BeforeMethod'
@@ -29,8 +28,8 @@ Designed for easy cross-platform compatibility with dynamic WebDriver management
 # Getting Started
 
 1. Clone the repo 
-   git clone git@github.com-nvvk:nishantvvk/pspilotframe.git
-   cd pspilotframe
+   git clone git@github.com-nvvk:nishantvvk/nvpilotframework.git
+   cd nvpilotframework
 
 2. Install dependencies
    mvn clean install
@@ -69,26 +68,10 @@ Screenshots on failure
 Test metadata
 
 - Reports Location
-  /reports/extent/extent-report.html
-
-# Sample Test Usage
-public class PSourceRegressionTest extends BaseClass {
-@Test
-public void testAddEmployee() {
-loginPage.login("admin", "pass");
-employeePage.addEmployee("NV", "VVK");
-Assert.assertTrue(employeePage.getSuccessMessage().isDisplayed());
-}
-}
-
-# Known issue
-cannot find symbol getDashboardPageTitle()
-If you're using Lombok's @Getter, make sure it's imported and compiled properly:
-@Getter
-private final WebElement dashboardPageTitle;
+  /output/test-reports/
 
 # Run specific test class
-mvn test -Dtest=PSourceRegressionTest
+mvn test -Dtest=PayCityAssignmentTest
 
 # Force clean and rebuild
 mvn clean install -U
